@@ -13,9 +13,17 @@ La [notice R09](../prototype/R09/LIRE-AVANT-IMPRESSION.html) décrit le Galaxy A
 5. Tester ensuite un recalage ponctuel par caméra sur les mêmes trajets. Employer au moins un plateau et des trajets **non utilisés** pour régler l'algorithme.
 6. Poser des figurines sur l'écran et mesurer la transformation de leurs coordonnées tactiles vers celles du plateau, en notant contacts manqués, contacts fantômes, rotation et occlusion. Identifier une pièce demande un test supplémentaire avec des socles adaptés.
 
+## 12 décembre 2026 : essai prioritaire, le téléphone seul
+
+1. Ouvrir le laboratoire caméra de la sandbox (une fois déployé) ou, à défaut, prendre des photos à la main.
+2. Tenir le téléphone à plat à 10–15 cm et faire au moins 20 localisations : zones claires et noires, bords, reflets, mains et pions dans le champ, téléphone incliné, hauteurs de 5, 10, 15 et 25 cm, caméra principale et ultra grand-angle.
+3. Pour chaque essai, vérifier sur la vue agrandie que le cadre correspond à ce que filme la caméra. Une localisation **fausse** est plus grave qu'une absence de réponse.
+4. Exporter le journal et garder les photos des cas ratés ; elles peuvent être rejouées hors ligne avec `localize_photos.py`.
+5. Critère de décision : si plus de 9 essais sur 10 sont justes et qu'aucun n'est faux, poursuivre avec le suivi pendant le glissement et le support du téléphone. Sinon, revenir au chariot à souris à boule.
+
 ## Décembre 2026 : séquence pour le chariot à souris à boule
 
-Cette séquence passe avant celle du R09, désormais en second choix.
+Cette séquence passe après l'essai téléphone seul, et avant celle du R09, désormais en second choix.
 
 1. Trouver 4 à 6 souris à boule d'occasion, en USB de préférence, car certaines seront mortes ou encrassées. En ouvrir une, la photographier, mesurer la coque, la bille et la cage.
 2. Brancher une souris seule et la pousser sur le plateau HF4A le long d'une règle : mesurer le **taux de patinage** sur zones noires pelliculées et sur zones imprimées. C'est la donnée qui manque à la simulation.

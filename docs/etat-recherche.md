@@ -36,13 +36,21 @@ Trois solutions ont été examinées pour la mesure fine, dans cet ordre de prio
 
 **Contrainte pour la version finale.** Le chariot doit avoir environ 3 mm de garde au sol pour passer au-dessus d'un pion de carton seul (2 à 3 mm), mais pas des piles. Tout point de contact pousse un jeton léger au lieu de monter dessus : seules les billes de mesure doivent toucher. Il faut alors des modules de bille porteurs, à concevoir après avoir ouvert de vraies souris, car leur construction varie d'un modèle à l'autre.
 
+### Décembre 2026 : la caméra plus haute, expérience prioritaire
+
+Les essais caméra d'octobre filmaient à environ 1 cm du plateau : la vue ne couvrait qu'un timbre-poste, et le suivi d'image en image dérivait. L'idée du « chariot à vision » est de tenir la caméra arrière à **10–15 cm**. Elle voit alors 15 à 40 cm de plateau, avec l'ultra grand-angle éventuellement. On recherche **chaque image sur la carte entière** (SIFT puis homographie RANSAC) au lieu de suivre un déplacement relatif. Il n'y a pas d'accumulation d'erreur, et le calcul ne fait appel à aucune IA.
+
+Une simulation sur l'image de référence HF4A a été faite avec exposition variable, reflet, flou, bruit, couleurs décalées, 3 à 8 pions dans le champ et distorsion de grand-angle non corrigée. Pour des champs de 15 à 40 cm, 80 vues sur 80 ont été retrouvées dans chaque cas, avec une erreur médiane de 0,13 à 0,25 mm, aucune position fausse, et 160 à 250 ms de calcul. **Limite majeure :** les vues proviennent de la même image que la référence. L'édition réelle du plateau (VF/VO), les reflets, la mise au point de près et l'optique du téléphone restent à éprouver.
+
+Le laboratoire correspondant est prêt sur la branche `claude/hf4a-camera-localisation-20261212` du dépôt Mandragore. Il comprend le service OpenCV, une page téléphone et un outil qui analyse des photos sans déploiement. Si l'essai réel confirme la simulation, cette voie rend les billes et les capteurs inutiles pour le chariot : **le téléphone suffit**. Elle passe donc en tête.
+
 ### Décembre 2026 : piste dérivée, le pion lecteur
 
 Le téléphone qui glisse reste encombrant et immobilisé. Le pion lecteur inverse le dispositif : un **petit pion sans écran** sait sur quel nœud il est posé et l'envoie à Mandragore. Le téléphone, posé à côté, affiche la zone agrandie et traduite à partir de l'image numérique du plateau. HF4A s'y prête bien : un vaisseau par joueur, et une carte faite de nœuds plutôt qu'un espace continu. Trois façons de lire le nœud sont décrites dans [le prototype](../prototype/pion-lecteur/README.md) : mini caméra et code ArUco imprimé (prototype, ~15 €), capteur de couleur et graphe du plateau (~5–7 €), capteur d'image de vieille souris optique et code d'1 mm² (~4–6 €, capteurs à identifier). Les codes optiques OID des produits tiptoi (1 mm², environ 15 000 codes, peu visibles) montrent qu'un marquage quasi invisible imprimé dans le plateau est industriellement possible. Aucun module lecteur OID vendu seul n'a été trouvé.
 
 ## Décision actuelle
 
-*Mise à jour de décembre 2026.* Construire d'abord le **chariot à deux souris à boule** (montage bas, plateau vide) avec recalage manuel ou par caméra, et mesurer le patinage réel. Le montage R09 à deux capteurs optiques passe en **second choix**, et le film à motif de points en troisième. En parallèle, prototyper le **pion lecteur** à caméra et codes ArUco, qui valide la chaîne nœud → Mandragore → téléphone. Mesurer séparément le suivi du téléphone et les contacts des figurines, puis seulement leur composition. Les repères imprimés ajoutés au plateau restent une option si le plateau peut être modifié et si l'éditeur l'autorise.
+*Mise à jour du 12 décembre 2026.* **Priorité : l'essai téléphone seul**, caméra arrière à 10–15 cm, localisée sur la carte de référence. Il ne demande aucun matériel. Si cet essai échoue sur le vrai plateau, construire le **chariot à deux souris à boule** (montage bas, plateau vide) avec recalage manuel ou par caméra, et mesurer le patinage réel. Le montage R09 à deux capteurs optiques passe en **second choix**, et le film à motif de points en troisième. En parallèle, prototyper le **pion lecteur** à caméra et codes ArUco, qui valide la chaîne nœud → Mandragore → téléphone. Mesurer séparément le suivi du téléphone et les contacts des figurines, puis seulement leur composition. Les repères imprimés ajoutés au plateau restent une option si le plateau peut être modifié et si l'éditeur l'autorise.
 
 ## Sources de travail internes
 
