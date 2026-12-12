@@ -17,7 +17,21 @@ Ce dépôt documente le **concept, les essais déjà réalisés et un prototype 
 Le principe: 2 pointeurs type pointeurs de souris permettent de suivre la position, et la camera permet de (re)calibrer la localisation. L'ensemble se loge sous le téléphone.
 A noter que des technologies à base de fiducials imprimés sur les plateaux existent, qui permettent de n'utiliser que la camera, mais n'ont pas été validées par les tests pour cet usage.
 
-## Principe retenu pour le prototype
+## Mise à jour de décembre 2026
+
+Les capteurs de souris optiques ont **mal accroché** sur le plateau HF4A, qui est noir, uni et pelliculé (observation qualitative). Trois solutions sont désormais classées pour mesurer finement le déplacement entre deux recalages caméra :
+
+| Rang | Solution | Pourquoi | Prototype |
+|---|---|---|---|
+| 1 | **Billes de souris à boule récupérées** | Ne dépend ni de la couleur ni du brillant ; on réutilise tout le mécanisme et la coque | [Chariot à 2 souris](prototype/chariot-souris-a-boule/README.md) : plaques laser, logiciel d'odométrie, variante ESP32, simulation |
+| 2 | Capteur optique pour surfaces difficiles (PMW3360, Darkfield) | Sans pièce mobile ni encrassement, mais pas de gain de garde au sol | Support [R09](prototype/R09/LIRE-AVANT-IMPRESSION.html) ci-dessous |
+| 3 | Film transparent à motif de points (façon Anoto, encre UV invisible) | Position absolue sans dérive, mais coût et travail plus élevés | — |
+
+Une piste dérivée inverse le dispositif : un **[pion lecteur](prototype/pion-lecteur/README.md)** sans écran sait sur quel nœud du plateau il est posé, et le téléphone, posé à côté, affiche la zone agrandie et traduite. Le prototype utilise une mini caméra et des codes ArUco ; deux variantes moins chères sont décrites.
+
+Détails dans [État de la recherche](docs/etat-recherche.md), [Coûts et alternatives](docs/couts-et-alternatives.md) et [Plan de validation](docs/plan-validation.md). **Rien de cette mise à jour n'a encore été monté ni mesuré physiquement** : les chiffres viennent de simulations.
+
+## Principe retenu pour le prototype R09 (novembre 2026, désormais second choix)
 
 1. **Deux capteurs optiques sous le téléphone** mesurent le déplacement relatif sur le plateau. Leur séparation permet en principe de distinguer translation et rotation, sous réserve d'une calibration mécanique et d'essais physiques.
 2. Un microcontrôleur **LilyGo T7-S3** lit les capteurs et transmet les mesures à l'application. Le protocole et son intégration dans Mandragore restent à développer.
@@ -54,6 +68,8 @@ Nos contributions sont sous **[CC BY-NC 4.0](LICENSE.md)** : partage et adaptati
 
 ## Fichiers
 
+- [Chariot à souris à boule : plaques, odométrie, ESP32, simulation](prototype/chariot-souris-a-boule/README.md)
+- [Pion lecteur : étiquettes, décodage, test simulé](prototype/pion-lecteur/README.md)
 - [R09 : notice, source OpenSCAD, STL, coupons, vues et validation](prototype/R09/LIRE-AVANT-IMPRESSION.html)
 - [État de la recherche](docs/etat-recherche.md)
 - [Coûts et alternatives](docs/couts-et-alternatives.md)

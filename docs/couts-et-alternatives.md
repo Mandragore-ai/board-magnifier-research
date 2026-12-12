@@ -25,4 +25,27 @@ Le module rond Ø32 mm réellement prévu, ses lentilles, ses frais de livraison
 | Codes/repères imprimés ou calage manuel | Impression ou adaptation du plateau à chiffrer | Point de référence absolue | Exige une modification autorisée du plateau ou une intervention de l'utilisateur |
 | Caméra en complément des deux capteurs | Utilise la caméra du téléphone | Recalage ponctuel envisagé sans modifier le plateau | Fusion non encore mesurée |
 
-**Choix provisoire :** deux capteurs optiques et un recalage manuel pour le premier prototype complet, puis comparaison avec le recalage caméra. La décision finale dépendra de l'erreur mesurée en millimètres et en degrés sur plusieurs trajets et plusieurs plateaux.
+~~**Choix provisoire (novembre 2026) :** deux capteurs optiques et un recalage manuel pour le premier prototype complet.~~ Remplacé en décembre 2026, voir ci-dessous.
+
+## Mise à jour de décembre 2026
+
+Les capteurs optiques ayant mal accroché sur le plateau HF4A (observation qualitative), trois solutions ont été classées. **Les coûts ci-dessous sont des ordres de grandeur sans relevé de prix daté** : à vérifier avant achat.
+
+| Rang | Solution | Coût indicatif | Ce qu'elle apporte | Limite |
+|---|---|---|---|---|
+| 1 | **Deux souris à boule récupérées** + Raspberry Pi Zero 2 W et hub (souris USB, ou PS/2 avec adaptateur actif) | ~40–60 € (souris 1–5 € en ressourcerie) | Mesure indépendante de la couleur et du brillant ; mécanisme complet réutilisé, sans soudure | Patinage réel inconnu ; montage bas (pas de garde au sol) au stade proto |
+| 1 bis | Même chose, mécanisme seul lu par un ESP32 (8 compteurs matériels) | ~15–25 € | Accepte n'importe quelle souris à boule, quelle que soit sa prise | Soudures ; repérage des signaux sur chaque carte |
+| 2 | Capteur optique pour surfaces difficiles : PMW3360 en module, ou Darkfield récupéré dans une souris Logitech MX | ~15–25 € le module PMW3360, ~20–40 € une souris Darkfield d'occasion ; deux nécessaires | Sans pièce mobile, compact | Hauteur de 1 à 2 mm : pas de garde au sol ; accrochage sur HF4A à démontrer |
+| 3 | Film transparent mat à motif de points, éventuellement encre UV invisible et LED UV | ~30–60 € pour couvrir un plateau | Position absolue sans dérive ; supprime le brillant | Film par plateau, décodeur à écrire, fluorescence parasite du papier |
+
+**Choix provisoire :** chariot à deux souris à boule pour valider le principe, puis mesure de l'erreur en millimètres et en degrés sur plusieurs trajets. Une simulation (sans valeur de preuve physique) est publiée avec le prototype.
+
+### Pion lecteur
+
+| Piste | Coût indicatif par pion | Remarque |
+|---|---|---|
+| Mini caméra (XIAO ESP32-S3 Sense, ~14 $) + code ArUco 4 mm par nœud | ~15 € | Prototype en cours ; mise au point de près à valider |
+| Capteur de couleur + ESP32-C3 + graphe du plateau | ~5–7 € | Ambiguïté quand le pion saute plusieurs nœuds |
+| Capteur d'image de vieille souris optique (ADNS-2610/3080) + ESP32-C3 | ~4–6 € | Capteurs compatibles à identifier |
+
+À comparer avec un **plateau capacitif** : pions sans électronique, coût reporté sur le plateau. Il est probablement moins cher dès qu'il y a beaucoup de pions à suivre.

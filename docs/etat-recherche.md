@@ -24,9 +24,25 @@ Un support R09 a été modélisé pour deux cartes optiques rondes de diamètre 
 
 La caméra arrière pourrait être utilisée **ponctuellement** pour rattacher la trajectoire relative à une image ou un repère du plateau. Cette fusion n'a pas été exécutée sur un enregistrement commun PMW + caméra. Une procédure de calage manuel reste nécessaire au prototype, notamment après une levée du téléphone.
 
+### Décembre 2026 : les capteurs optiques accrochent mal sur HF4A
+
+Un essai avec des capteurs de souris optiques sur le plateau HF4A a montré un **mauvais accrochage**. C'est une observation qualitative, sans trace enregistrée. L'explication avancée : le capteur filme la surface et a besoin de texture. Or le plateau est en grande partie noir, uni et pelliculé. Le noir absorbe l'éclairage, l'uni n'offre rien à suivre, le brillant fait des reflets, et la tolérance de hauteur du capteur (1 à 2 mm) aggrave les décrochages. La caméra du téléphone sert au recalage, mais pas à mesurer finement le déplacement entre deux recalages.
+
+Trois solutions ont été examinées pour la mesure fine, dans cet ordre de priorité :
+
+1. **Billes de souris à boule récupérées** (priorité). La bille ne dépend ni de la couleur ni du brillant. On réutilise le bloc complet de vieilles souris : bille, rouleaux, roues ajourées, capteurs infrarouges, galet à ressort, carte et coque. Une simulation compare 1 à 4 billes (voir [le prototype](../prototype/chariot-souris-a-boule/README.md)). Quatre billes qui flottent chacune sont les plus robustes au patinage (1,4 mm d'erreur médiane après 1,5 m avec 1 % de patinage), mais quatre souris sont trop encombrantes. Le premier prototype en utilise **deux**, sur la longueur du téléphone (1,6 mm sans patinage en simulation), pour valider le principe sur plateau vide. Le taux de patinage réel sur plateau pelliculé reste à mesurer.
+2. **Capteur optique adapté aux surfaces difficiles** (second choix, gardé). Il s'agit d'un capteur gamer récent (PMW3360/3389), mieux réglé en hauteur, ou de la technologie Darkfield de Logitech, qui suit même sur du verre mais ne se trouve qu'en récupérant la carte d'une souris MX. Atouts : pas de pièce mobile, pas d'encrassement, pas de patinage, module compact. Mais le capteur doit rester à 1 à 2 mm du plateau : **aucun gain de garde au sol** par rapport à la bille.
+3. **Film à motif de points** (troisième, coût et travail plus élevés). Un film transparent mat porte un motif de points façon Anoto, éventuellement en encre fluorescente UV, invisible en lumière normale. Lu par une caméra, il donne une **position absolue sans dérive**, et le film mat supprime le brillant. Il faut couvrir chaque plateau et écrire le décodeur. Piège à tester : les azurants du papier brillent eux-mêmes sous UV.
+
+**Contrainte pour la version finale.** Le chariot doit avoir environ 3 mm de garde au sol pour passer au-dessus d'un pion de carton seul (2 à 3 mm), mais pas des piles. Tout point de contact pousse un jeton léger au lieu de monter dessus : seules les billes de mesure doivent toucher. Il faut alors des modules de bille porteurs, à concevoir après avoir ouvert de vraies souris, car leur construction varie d'un modèle à l'autre.
+
+### Décembre 2026 : piste dérivée, le pion lecteur
+
+Le téléphone qui glisse reste encombrant et immobilisé. Le pion lecteur inverse le dispositif : un **petit pion sans écran** sait sur quel nœud il est posé et l'envoie à Mandragore. Le téléphone, posé à côté, affiche la zone agrandie et traduite à partir de l'image numérique du plateau. HF4A s'y prête bien : un vaisseau par joueur, et une carte faite de nœuds plutôt qu'un espace continu. Trois façons de lire le nœud sont décrites dans [le prototype](../prototype/pion-lecteur/README.md) : mini caméra et code ArUco imprimé (prototype, ~15 €), capteur de couleur et graphe du plateau (~5–7 €), capteur d'image de vieille souris optique et code d'1 mm² (~4–6 €, capteurs à identifier). Les codes optiques OID des produits tiptoi (1 mm², environ 15 000 codes, peu visibles) montrent qu'un marquage quasi invisible imprimé dans le plateau est industriellement possible. Aucun module lecteur OID vendu seul n'a été trouvé.
+
 ## Décision actuelle
 
-Construire et mesurer d'abord le montage à **deux capteurs optiques** avec calage manuel. Garder la caméra pour les essais de recalage opportuniste. Mesurer séparément le suivi du téléphone et les contacts des figurines, puis seulement leur composition. Les repères imprimés ajoutés au plateau sont une option si le plateau peut être modifié et si l'éditeur l'autorise.
+*Mise à jour de décembre 2026.* Construire d'abord le **chariot à deux souris à boule** (montage bas, plateau vide) avec recalage manuel ou par caméra, et mesurer le patinage réel. Le montage R09 à deux capteurs optiques passe en **second choix**, et le film à motif de points en troisième. En parallèle, prototyper le **pion lecteur** à caméra et codes ArUco, qui valide la chaîne nœud → Mandragore → téléphone. Mesurer séparément le suivi du téléphone et les contacts des figurines, puis seulement leur composition. Les repères imprimés ajoutés au plateau restent une option si le plateau peut être modifié et si l'éditeur l'autorise.
 
 ## Sources de travail internes
 

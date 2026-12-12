@@ -13,6 +13,22 @@ La [notice R09](../prototype/R09/LIRE-AVANT-IMPRESSION.html) décrit le Galaxy A
 5. Tester ensuite un recalage ponctuel par caméra sur les mêmes trajets. Employer au moins un plateau et des trajets **non utilisés** pour régler l'algorithme.
 6. Poser des figurines sur l'écran et mesurer la transformation de leurs coordonnées tactiles vers celles du plateau, en notant contacts manqués, contacts fantômes, rotation et occlusion. Identifier une pièce demande un test supplémentaire avec des socles adaptés.
 
+## Décembre 2026 : séquence pour le chariot à souris à boule
+
+Cette séquence passe avant celle du R09, désormais en second choix.
+
+1. Trouver 4 à 6 souris à boule d'occasion, en USB de préférence, car certaines seront mortes ou encrassées. En ouvrir une, la photographier, mesurer la coque, la bille et la cage.
+2. Brancher une souris seule et la pousser sur le plateau HF4A le long d'une règle : mesurer le **taux de patinage** sur zones noires pelliculées et sur zones imprimées. C'est la donnée qui manque à la simulation.
+3. Découper les plaques avec les mesures réelles, monter deux coques, étalonner (`odometrie_souris.py calibrer`).
+4. Reprendre les trajets connus du point 3 de la séquence ci-dessus (segment, rectangle, rotation, retour au départ, soulèvement). Relever erreur médiane, 95e percentile, maximum et dérive, pour la position et pour l'angle.
+5. Ajouter le recalage (manuel, puis caméra) et mesurer l'erreur résiduelle.
+
+## Décembre 2026 : séquence pour le pion lecteur
+
+1. Trouver la hauteur et le réglage de mise au point où une étiquette ArUco de 4 mm donne au moins 10 px/mm (seuil tiré du test simulé).
+2. Décoder 20 photos d'étiquettes sous différents angles et éclairages.
+3. Poser et reposer le pion sur une dizaine de nœuds étiquetés : compter les lectures manquées et **fausses**. Une lecture fausse est plus grave qu'une absence de lecture.
+
 ## Critères de décision
 
 Définir à l'avance la tolérance utile en fonction des cases ou zones du jeu. Un pourcentage de trames qui « sortent une position » ne suffit pas : une erreur de grande amplitude peut être plus gênante qu'une perte de suivi annoncée. Le prototype doit déclarer explicitement « position inconnue » quand l'incertitude dépasse la tolérance. Les chiffres existants ne permettent pas encore de choisir ce seuil.

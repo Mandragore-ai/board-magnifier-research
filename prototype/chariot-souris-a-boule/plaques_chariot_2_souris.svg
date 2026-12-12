@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="262.0mm" height="174.0mm" viewBox="0 0 262.00 174.00">
+<rect x="0.00" y="0.00" width="126.00" height="174.00" rx="6.00" fill="none" stroke="red" stroke-width="0.1"/>
+<rect x="49.00" y="8.00" width="28.00" height="28.00" rx="2.00" fill="none" stroke="red" stroke-width="0.1"/>
+<circle cx="4.50" cy="4.50" r="1.60" fill="none" stroke="red" stroke-width="0.1"/>
+<circle cx="4.50" cy="169.50" r="1.60" fill="none" stroke="red" stroke-width="0.1"/>
+<circle cx="121.50" cy="4.50" r="1.60" fill="none" stroke="red" stroke-width="0.1"/>
+<circle cx="121.50" cy="169.50" r="1.60" fill="none" stroke="red" stroke-width="0.1"/>
+<rect x="7.00" y="40.00" width="112.00" height="60.00" rx="10.00" fill="none" stroke="blue" stroke-width="0.1"/>
+<rect x="7.00" y="104.00" width="112.00" height="60.00" rx="10.00" fill="none" stroke="blue" stroke-width="0.1"/>
+<text x="63.00" y="172.00" font-family="sans-serif" font-size="3.5" fill="none" stroke="blue" stroke-width="0.1" text-anchor="middle">plaque basse - sur les coques</text>
+<rect x="136.00" y="0.00" width="126.00" height="174.00" rx="6.00" fill="none" stroke="red" stroke-width="0.1"/>
+<rect x="185.00" y="8.00" width="28.00" height="28.00" rx="2.00" fill="none" stroke="red" stroke-width="0.1"/>
+<circle cx="140.50" cy="4.50" r="1.60" fill="none" stroke="red" stroke-width="0.1"/>
+<circle cx="140.50" cy="169.50" r="1.60" fill="none" stroke="red" stroke-width="0.1"/>
+<circle cx="257.50" cy="4.50" r="1.60" fill="none" stroke="red" stroke-width="0.1"/>
+<circle cx="257.50" cy="169.50" r="1.60" fill="none" stroke="red" stroke-width="0.1"/>
+<rect x="179.00" y="7.00" width="76.00" height="160.00" rx="8.00" fill="none" stroke="blue" stroke-width="0.1"/>
+<text x="199.00" y="172.00" font-family="sans-serif" font-size="3.5" fill="none" stroke="blue" stroke-width="0.1" text-anchor="middle">plaque haute - telephone</text>
+</svg>
